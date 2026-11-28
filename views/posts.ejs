@@ -1,7 +1,69 @@
-<%- include('header') %>
+<%- include('header', { pageTitle: (typeof authorFilter !== 'undefined' && authorFilter && posts.length && posts[0].author) ? `${posts[0].author.name} 的文章` : ((typeof authorFilter !== 'undefined' && authorFilter) ? '作者文章' : '全部文章') }) %>
+<%
+  const hasAuthorFilter = typeof authorFilter !== 'undefined' && Boolean(authorFilter)
+  const filteredAuthor = hasAuthorFilter && posts.length && posts[0].author ? posts[0].author : null
+  const genderMap = { m: '男', f: '女', x: '保密' }
+%>
 
-<% posts.forEach(function (post) { %>
-  <%- include('components/post-content', { post: post }) %>
-<% }) %>
+<div class="blog-container">
+  <% if (hasAuthorFilter) { %>
+    <section class="blog-card blog-author-banner" aria-label="作者筛选">
+      <div class="blog-author-banner-main">
+        <% if (filteredAuthor) { %>
+          <img
+            class="blog-avatar blog-avatar--lg"
+            src="<%= filteredAuthor.avatar ? '/img/' + filteredAuthor.avatar : '/assets/default-avatar.svg' %>"
+            alt="<%= filteredAuthor.name %> 的头像"
+            data-avatar-fallback
+          >
+          <div class="blog-author-banner-info">
+            <h1 class="blog-author-banner-name">
+              <%= filteredAuthor.name %>
+              <span class="blog-badge"><%= genderMap[filteredAuthor.gender] || '保密' %></span>
+            </h1>
+            <p class="blog-author-banner-bio"><%= filteredAuthor.bio || '这位作者还没有填写个人简介。' %></p>
+          </div>
+        <% } else { %>
+          <div class="blog-author-banner-info">
+            <h1 class="blog-author-banner-name">作者主页</h1>
+            <p class="blog-author-banner-bio">正在查看该作者发布的全部文章</p>
+          </div>
+        <% } %>
+      </div>
+      <a class="blog-btn blog-btn--secondary blog-btn--sm" href="/posts">查看全部文章</a>
+    </section>
+  <% } %>
+
+  <% if (posts.length) { %>
+    <div class="blog-post-list">
+      <% posts.forEach(function (post) { %>
+        <%- include('components/post-content', { post: post, isList: true }) %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <section class="blog-card blog-empty-state">
+      <div class="blog-empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="6" width="32" height="36" rx="4" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M15 16h18M15 24h18M15 32h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="blog-empty-title">还没有发布任何文章</h2>
+      <p class="blog-empty-desc">
+        <%= hasAuthorFilter ? '该作者暂时还没有公开发布的文章。' : '这里还很安静，写下第一篇文章开始记录吧。' %>
+      </p>
+      <div class="blog-empty-actions">
+        <% if (user) { %>
+          <a class="blog-btn blog-btn--primary" href="/posts/create">写第一篇文章</a>
+        <% } else { %>
+          <a class="blog-btn blog-btn--primary" href="/signin">登录后写文章</a>
+        <% } %>
+        <% if (hasAuthorFilter) { %>
+          <a class="blog-btn blog-btn--secondary" href="/posts">返回全部文章</a>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+</div>
 
 <%- include('footer') %>

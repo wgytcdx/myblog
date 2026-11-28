@@ -1,15 +1,10 @@
-<script type="text/javascript">
-  $(document).ready(function () {
-     // 点击按钮弹出下拉框
-     $('.ui.dropdown').dropdown();
-
-     // 鼠标悬浮在头像上，弹出气泡提示框
-     $('.post-content .avatar-link').popup({
-       inline: true,
-       position: 'bottom right',
-       lastResort: 'bottom right'
-     });
-   })
- </script>
- </body>
+    </main>
+    <footer class="blog-footer">
+      <div class="blog-container blog-footer-inner">
+        <span class="blog-footer-brand"><%= blog.title %></span>
+        <a class="blog-footer-top" href="#top">回到顶部 &uarr;</a>
+      </div>
+    </footer>
+    <script src="/js/main.js" defer></script>
+  </body>
 </html>

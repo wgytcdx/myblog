@@ -1,28 +1,81 @@
-<%- include('header') %>
+<%- include('header', { pageTitle: '发表文章' }) %>
+<% const genderMap = { m: '男', f: '女', x: '保密' } %>
 
-<div class="ui grid">
-  <div class="four wide column">
-    <a class="avatar avatar-link"
-       href="/posts?author=<%= user._id %>"
-       data-title="<%= user.name %> | <%= ({m: '男', f: '女', x: '保密'})[user.gender] %>"
-       data-content="<%= user.bio %>">
-      <img class="avatar" src="/img/<%= user.avatar %>">
-    </a>
-  </div>
+<div class="blog-container">
+  <section class="blog-card blog-editor-card">
+    <header class="blog-editor-header">
+      <div>
+        <h1 class="blog-page-title">发表新文章</h1>
+        <p class="blog-page-subtitle">支持 Markdown 语法排版，草稿会在本地会话自动暂存</p>
+      </div>
+      <a
+        class="blog-author-chip blog-avatar-trigger"
+        href="/posts?author=<%= user._id %>"
+        data-title="<%= user.name %> · <%= genderMap[user.gender] || '保密' %>"
+        data-content="<%= user.bio || '还没有填写个人简介。' %>"
+      >
+        <img
+          class="blog-avatar blog-avatar--sm"
+          src="<%= user.avatar ? '/img/' + user.avatar : '/assets/default-avatar.svg' %>"
+          alt="<%= user.name %> 的头像"
+          data-avatar-fallback
+        >
+        <span class="blog-author-name"><%= user.name %></span>
+      </a>
+    </header>
 
-  <div class="eight wide column">
-    <form class="ui form segment" method="post">
-      <div class="field required">
-        <label>标题</label>
-        <input type="text" name="title">
+    <div class="blog-draft-banner" data-draft-banner hidden>
+      <span>已自动恢复上次未提交的本地草稿。</span>
+      <button type="button" class="blog-link-btn" data-draft-clear>清空草稿</button>
+    </div>
+
+    <form class="blog-form" method="post" data-validate-form="post" data-draft-key="myblog:draft:create" novalidate>
+      <div class="blog-field">
+        <label class="blog-label is-required" for="post-title">标题</label>
+        <input
+          id="post-title"
+          class="blog-input"
+          type="text"
+          name="title"
+          required
+          placeholder="输入文章标题…"
+        >
+        <p class="blog-field-error" data-error-for="title" hidden></p>
       </div>
-      <div class="field required">
-        <label>内容</label>
-        <textarea name="content" rows="15"></textarea>
+
+      <div class="blog-field">
+        <label class="blog-label is-required" for="post-content">内容</label>
+        <div class="blog-md-toolbar" data-md-toolbar="post-content" role="toolbar" aria-label="Markdown 快捷插入">
+          <button type="button" class="blog-md-btn" data-md-action="heading" title="插入二级标题">H2</button>
+          <button type="button" class="blog-md-btn" data-md-action="bold" title="加粗"><strong>B</strong></button>
+          <button type="button" class="blog-md-btn" data-md-action="italic" title="斜体"><em>I</em></button>
+          <button type="button" class="blog-md-btn" data-md-action="code" title="行内代码">&lt;/&gt;</button>
+          <button type="button" class="blog-md-btn" data-md-action="codeblock" title="代码块">代码块</button>
+          <button type="button" class="blog-md-btn" data-md-action="quote" title="引用">引用</button>
+          <button type="button" class="blog-md-btn" data-md-action="link" title="插入链接">链接</button>
+          <button type="button" class="blog-md-btn" data-md-action="list" title="无序列表">列表</button>
+        </div>
+        <textarea
+          id="post-content"
+          class="blog-textarea blog-textarea--editor"
+          name="content"
+          rows="15"
+          required
+          placeholder="开始写作… 支持 # 标题、**加粗**、`行内代码`、```代码块``` 与引用"
+        ></textarea>
+        <div class="blog-field-footer">
+          <span class="blog-field-hint">支持标准 Markdown 语法</span>
+          <span class="blog-char-counter" data-editor-counter="post-content">0 字</span>
+        </div>
+        <p class="blog-field-error" data-error-for="content" hidden></p>
       </div>
-      <input type="submit" class="ui button" value="发布">
+
+      <div class="blog-form-actions">
+        <button type="submit" class="blog-btn blog-btn--primary" data-loading-text="发布中…">发布文章</button>
+        <a class="blog-btn blog-btn--secondary" href="/posts">取消</a>
+      </div>
     </form>
-  </div>
+  </section>
 </div>
 
 <%- include('footer') %>

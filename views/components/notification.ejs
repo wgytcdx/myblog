@@ -1,18 +1,25 @@
-<div class="ui grid">
-  <div class="four wide column"></div>
-  <div class="eight wide column">
+<% if (success || error) { %>
+  <div class="blog-container blog-alerts">
+    <% if (success) { %>
+      <div class="blog-alert is-success" role="status" data-alert="success" data-auto-dismiss="4000">
+        <svg class="blog-alert-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M6.75 10.25 9 12.5l4.25-4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="blog-alert-text"><%= success %></p>
+        <button type="button" class="blog-alert-close" aria-label="关闭提示" data-alert-close>&times;</button>
+      </div>
+    <% } %>
 
-  <% if (success) { %>
-    <div class="ui success message">
-      <p><%= success %></p>
-    </div>
-  <% } %>
-
-  <% if (error) { %>
-    <div class="ui error message">
-      <p><%= error %></p>
-    </div>
-  <% } %>
-
+    <% if (error) { %>
+      <div class="blog-alert is-error" role="alert" data-alert="error">
+        <svg class="blog-alert-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M10 6.5v4.25M10 13.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <p class="blog-alert-text"><%= error %></p>
+        <button type="button" class="blog-alert-close" aria-label="关闭提示" data-alert-close>&times;</button>
+      </div>
+    <% } %>
   </div>
-</div>
+<% } %>

@@ -13,7 +13,8 @@ router.get('/', function (req, res, next) {
   PostModel.getPosts(author)
     .then(function (posts) {
       res.render('posts', {
-        posts: posts
+        posts: posts,
+        authorFilter: author || ''
       })
     })
     .catch(next)
@@ -155,7 +156,7 @@ router.get('/:postId/remove', checkLogin, function (req, res, next) {
       if (post.author._id.toString() !== author.toString()) {
         throw new Error('没有权限')
       }
-      PostModel.delPostById(postId)
+      PostModel.delPostById(postId, author)
         .then(function () {
           req.flash('success', '删除文章成功')
           // 删除成功后跳转到主页

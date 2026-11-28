@@ -1,40 +1,124 @@
-<%- include('header') %>
+<%- include('header', { pageTitle: '注册' }) %>
 
-<div class="ui grid">
-  <div class="four wide column"></div>
-  <div class="eight wide column">
-    <form class="ui form segment" method="post" enctype="multipart/form-data">
-      <div class="field required">
-        <label>用户名</label>
-        <input placeholder="用户名" type="text" name="name">
+<div class="blog-auth-container">
+  <section class="blog-card blog-auth-card">
+    <header class="blog-auth-header">
+      <h1 class="blog-auth-title">创建账号</h1>
+      <p class="blog-auth-subtitle">加入 <%= blog.title %>，开始记录与分享</p>
+    </header>
+
+    <form class="blog-form" method="post" enctype="multipart/form-data" data-validate-form="signup" novalidate>
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signup-name">用户名</label>
+        <input
+          id="signup-name"
+          class="blog-input"
+          placeholder="请输入用户名（1–10 个字符）"
+          type="text"
+          name="name"
+          minlength="1"
+          maxlength="10"
+          autocomplete="username"
+          required
+        >
+        <p class="blog-field-hint">名字限制在 1–10 个字符</p>
+        <p class="blog-field-error" data-error-for="name" hidden></p>
       </div>
-      <div class="field required">
-        <label>密码</label>
-        <input placeholder="密码" type="password" name="password">
+
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signup-password">密码</label>
+        <input
+          id="signup-password"
+          class="blog-input"
+          placeholder="请输入密码（至少 6 个字符）"
+          type="password"
+          name="password"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+        <p class="blog-field-hint">密码至少 6 个字符</p>
+        <p class="blog-field-error" data-error-for="password" hidden></p>
       </div>
-      <div class="field required">
-        <label>重复密码</label>
-        <input placeholder="重复密码" type="password" name="repassword">
+
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signup-repassword">重复密码</label>
+        <input
+          id="signup-repassword"
+          class="blog-input"
+          placeholder="请再次输入密码"
+          type="password"
+          name="repassword"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+        <p class="blog-field-error" data-error-for="repassword" hidden></p>
       </div>
-      <div class="field required">
-        <label>性别</label>
-        <select class="ui compact selection dropdown" name="gender">
+
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signup-gender">性别</label>
+        <select id="signup-gender" class="blog-select" name="gender">
           <option value="m">男</option>
           <option value="f">女</option>
           <option value="x">保密</option>
         </select>
       </div>
-      <div class="field required">
-        <label>头像</label>
-        <input type="file" name="avatar">
+
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signup-avatar">头像</label>
+        <div class="blog-avatar-uploader">
+          <img
+            class="blog-avatar blog-avatar--preview"
+            src="/assets/default-avatar.svg"
+            alt="头像预览"
+            data-avatar-preview
+          >
+          <div class="blog-avatar-upload-controls">
+            <label class="blog-btn blog-btn--secondary blog-btn--sm blog-file-trigger" for="signup-avatar">选择头像图片</label>
+            <input
+              id="signup-avatar"
+              class="blog-file-input"
+              type="file"
+              name="avatar"
+              accept="image/*"
+              required
+              data-avatar-input
+            >
+            <p class="blog-field-hint" data-avatar-filename>支持 JPG / PNG / GIF / WebP，建议不超过 2MB</p>
+          </div>
+        </div>
+        <p class="blog-field-error" data-error-for="avatar" hidden></p>
       </div>
-      <div class="field required">
-        <label>个人简介</label>
-        <textarea name="bio" rows="5"></textarea>
+
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signup-bio">个人简介</label>
+        <textarea
+          id="signup-bio"
+          class="blog-textarea"
+          name="bio"
+          rows="4"
+          minlength="1"
+          maxlength="30"
+          required
+          placeholder="用一句话介绍自己（1–30 个字符）…"
+        ></textarea>
+        <div class="blog-field-footer">
+          <span class="blog-field-hint">个人简介限制在 1–30 个字符</span>
+          <span class="blog-char-counter" data-bio-counter>0 / 30</span>
+        </div>
+        <p class="blog-field-error" data-error-for="bio" hidden></p>
       </div>
-      <input type="submit" class="ui button fluid" value="注册">
+
+      <div class="blog-form-actions blog-form-actions--stack">
+        <button type="submit" class="blog-btn blog-btn--primary blog-btn--block" data-loading-text="注册中…">注册</button>
+      </div>
     </form>
-  </div>
+
+    <p class="blog-auth-switch">
+      已有账号？<a class="blog-link" href="/signin">直接登录</a>
+    </p>
+  </section>
 </div>
 
 <%- include('footer') %>

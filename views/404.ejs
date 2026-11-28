@@ -1,9 +1,15 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title><%= blog.title %></title>
-    <h1>哇哦，404页面不见了</h1>
-  </head>
-  <body></body>
-</html>
+<%- include('header', { pageTitle: '404 页面未找到' }) %>
+
+<div class="blog-container">
+  <section class="blog-card blog-empty-state blog-error-card">
+    <p class="blog-error-code" aria-hidden="true">404</p>
+    <h1 class="blog-empty-title">哇哦，页面不见了</h1>
+    <p class="blog-empty-desc">你访问的页面可能已被删除、移动，或者链接地址有误。</p>
+    <div class="blog-empty-actions">
+      <a class="blog-btn blog-btn--primary" href="/posts">返回首页</a>
+      <button type="button" class="blog-btn blog-btn--secondary" data-history-back>返回上一页</button>
+    </div>
+  </section>
+</div>
+
+<%- include('footer') %>

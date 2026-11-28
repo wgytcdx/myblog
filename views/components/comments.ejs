@@ -1,42 +1,78 @@
-<div class="ui grid">
-  <div class="four wide column"></div>
-  <div class="eight wide column">
-    <div class="ui segment">
-      <div class="ui minimal comments">
-        <h3 class="ui dividing header">留言</h3>
+<% const genderMap = { m: '男', f: '女', x: '保密' } %>
+<section class="blog-card blog-comments-card" id="comments">
+  <h2 class="blog-section-title">
+    留言 <span class="blog-count">(<%= comments.length %>)</span>
+  </h2>
 
-        <% comments.forEach(function (comment) { %>
-          <div class="comment">
-            <span class="avatar">
-              <img src="/img/<%= comment.author.avatar %>">
-            </span>
-            <div class="content">
-              <a class="author" href="/posts?author=<%= comment.author._id %>"><%= comment.author.name %></a>
-              <div class="metadata">
-                <span class="date"><%= comment.created_at %></span>
+  <% if (comments.length) { %>
+    <div class="blog-comment-list">
+      <% comments.forEach(function (comment) {
+        const author = comment.author || {}
+        const authorName = author.name || '匿名用户'
+        const authorGender = genderMap[author.gender] || '保密'
+        const avatarSrc = author.avatar ? '/img/' + author.avatar : '/assets/default-avatar.svg'
+        const isCommentOwner = Boolean(user && author._id && user._id.toString() === author._id.toString())
+      %>
+        <article class="blog-comment-item">
+          <a
+            class="blog-comment-avatar-link blog-avatar-trigger"
+            href="/posts?author=<%= author._id %>"
+            data-title="<%= authorName %> · <%= authorGender %>"
+            data-content="<%= author.bio || '这位用户还没有填写个人简介。' %>"
+          >
+            <img
+              class="blog-comment-avatar"
+              src="<%= avatarSrc %>"
+              alt="<%= authorName %> 的头像"
+              data-avatar-fallback
+            >
+          </a>
+
+          <div class="blog-comment-body">
+            <div class="blog-comment-meta">
+              <div class="blog-comment-meta-left">
+                <a class="blog-comment-author" href="/posts?author=<%= author._id %>"><%= authorName %></a>
+                <time class="blog-comment-date"><%= comment.created_at %></time>
               </div>
-              <div class="text"><%- comment.content %></div>
-
-              <% if (user && comment.author._id && user._id.toString() === comment.author._id.toString()) { %>
-                <div class="actions">
-                  <a class="reply" href="/comments/<%= comment._id %>/remove">删除</a>
-                </div>
+              <% if (isCommentOwner) { %>
+                <a
+                  class="blog-comment-delete"
+                  href="/comments/<%= comment._id %>/remove"
+                  data-confirm="确定要删除这条留言吗？删除后将无法恢复。"
+                >删除</a>
               <% } %>
             </div>
+            <div class="blog-prose blog-prose--compact"><%- comment.content %></div>
           </div>
-        <% }) %>
-
-        <% if (user) { %>
-          <form class="ui reply form" method="post" action="/comments">
-            <input name="postId" value="<%= post._id %>" hidden>
-            <div class="field">
-              <textarea name="content"></textarea>
-            </div>
-            <input type="submit" class="ui icon button" value="留言" />
-          </form>
-        <% } %>
-
-      </div>
+        </article>
+      <% }) %>
     </div>
-  </div>
-</div>
+  <% } else { %>
+    <div class="blog-empty-inline">暂无留言，写下你的第一条评论吧。</div>
+  <% } %>
+
+  <% if (user) { %>
+    <form class="blog-reply-form" method="post" action="/comments" data-validate-form="comment" novalidate>
+      <input name="postId" value="<%= post._id %>" type="hidden">
+      <div class="blog-field">
+        <label class="blog-label" for="comment-content">发表留言</label>
+        <textarea
+          id="comment-content"
+          class="blog-textarea"
+          name="content"
+          rows="4"
+          required
+          placeholder="支持 Markdown，分享你的想法…"
+        ></textarea>
+        <p class="blog-field-error" data-error-for="content" hidden></p>
+      </div>
+      <div class="blog-form-actions">
+        <button type="submit" class="blog-btn blog-btn--primary" data-loading-text="提交中…">发表留言</button>
+      </div>
+    </form>
+  <% } else { %>
+    <div class="blog-guest-prompt">
+      <a class="blog-link" href="/signin">登录</a> 或 <a class="blog-link" href="/signup">注册</a> 后即可参与留言
+    </div>
+  <% } %>
+</section>

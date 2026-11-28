@@ -1,38 +1,65 @@
-<div class="post-content">
-  <div class="ui grid">
-    <div class="four wide column">
-      <a class="avatar avatar-link"
-         href="/posts?author=<%= post.author._id %>"
-         data-title="<%= post.author.name %> | <%= ({m: '男', f: '女', x: '保密'})[post.author.gender] %>"
-         data-content="<%= post.author.bio %>">
-        <img class="avatar" src="/img/<%= post.author.avatar %>">
-      </a>
-    </div>
+<%
+  const listMode = typeof isList !== 'undefined' && isList
+  const genderMap = { m: '男', f: '女', x: '保密' }
+  const author = post.author || {}
+  const authorName = author.name || '匿名作者'
+  const authorGender = genderMap[author.gender] || '保密'
+  const avatarSrc = author.avatar ? '/img/' + author.avatar : '/assets/default-avatar.svg'
+  const isOwner = Boolean(user && author._id && user._id.toString() === author._id.toString())
+%>
+<article class="blog-card blog-post-card<%= listMode ? ' is-list' : ' is-detail' %>">
+  <header class="blog-post-header">
+    <a
+      class="blog-author-chip blog-avatar-trigger"
+      href="/posts?author=<%= author._id %>"
+      data-title="<%= authorName %> · <%= authorGender %>"
+      data-content="<%= author.bio || '这位作者还没有填写个人简介。' %>"
+    >
+      <img
+        class="blog-avatar"
+        src="<%= avatarSrc %>"
+        alt="<%= authorName %> 的头像"
+        data-avatar-fallback
+      >
+      <span class="blog-author-meta">
+        <span class="blog-author-name"><%= authorName %></span>
+        <time class="blog-post-time"><%= post.created_at %></time>
+      </span>
+    </a>
+  </header>
 
-    <div class="eight wide column">
-      <div class="ui segment">
-        <h3><a href="/posts/<%= post._id %>"><%= post.title %></a></h3>
-        <pre><%- post.content %></pre>
-        <div>
-          <span class="tag"><%= post.created_at %></span>
-          <span class="tag right">
-            <span>浏览(<%= post.pv || 0 %>)</span>
-            <span>留言(<%= post.commentsCount || 0 %>)</span>
+  <% if (listMode) { %>
+    <h2 class="blog-post-title">
+      <a href="/posts/<%= post._id %>"><%= post.title %></a>
+    </h2>
+  <% } else { %>
+    <h1 class="blog-post-title"><%= post.title %></h1>
+  <% } %>
 
-            <% if (user && post.author._id && user._id.toString() === post.author._id.toString()) { %>
-              <div class="ui inline dropdown">
-                <div class="text"></div>
-                <i class="dropdown icon"></i>
-                <div class="menu">
-                  <div class="item"><a href="/posts/<%= post._id %>/edit">编辑</a></div>
-                  <div class="item"><a href="/posts/<%= post._id %>/remove">删除</a></div>
-                </div>
-              </div>
-            <% } %>
-
-          </span>
-        </div>
-      </div>
-    </div>
+  <div class="blog-prose<%= listMode ? ' blog-post-excerpt' : '' %>"<%= listMode ? ' data-excerpt' : '' %>>
+    <%- post.content %>
   </div>
-</div>
+
+  <footer class="blog-post-footer">
+    <div class="blog-post-stats">
+      <span class="blog-stat">浏览 <%= post.pv || 0 %></span>
+      <span class="blog-stat">留言 <%= post.commentsCount || 0 %></span>
+    </div>
+
+    <div class="blog-post-actions">
+      <% if (listMode) { %>
+        <a class="blog-link-more" href="/posts/<%= post._id %>">阅读全文 &rarr;</a>
+      <% } %>
+
+      <% if (isOwner) { %>
+        <a class="blog-btn blog-btn--secondary blog-btn--xs" href="/posts/<%= post._id %>/edit">编辑</a>
+        <a
+          class="blog-btn blog-btn--danger-ghost blog-btn--xs"
+          href="/posts/<%= post._id %>/remove"
+          data-confirm="确定要删除这篇文章吗？删除后该文章及所有留言将无法恢复。"
+          data-confirm-title="<%= post.title %>"
+        >删除</a>
+      <% } %>
+    </div>
+  </footer>
+</article>

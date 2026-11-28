@@ -1,20 +1,50 @@
-<%- include('header') %>
+<%- include('header', { pageTitle: '登录' }) %>
 
-<div class="ui grid">
-  <div class="four wide column"></div>
-  <div class="eight wide column">
-    <form class="ui form segment" method="post">
-      <div class="field required">
-        <label>用户名</label>
-        <input placeholder="用户名" type="text" name="name">
+<div class="blog-auth-container">
+  <section class="blog-card blog-auth-card">
+    <header class="blog-auth-header">
+      <h1 class="blog-auth-title">欢迎回来</h1>
+      <p class="blog-auth-subtitle">登录你的 <%= blog.title %> 账号</p>
+    </header>
+
+    <form class="blog-form" method="post" data-validate-form="signin" novalidate>
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signin-name">用户名</label>
+        <input
+          id="signin-name"
+          class="blog-input"
+          placeholder="请输入用户名"
+          type="text"
+          name="name"
+          autocomplete="username"
+          required
+        >
+        <p class="blog-field-error" data-error-for="name" hidden></p>
       </div>
-      <div class="field required">
-        <label>密码</label>
-        <input placeholder="密码" type="password" name="password">
+
+      <div class="blog-field">
+        <label class="blog-label is-required" for="signin-password">密码</label>
+        <input
+          id="signin-password"
+          class="blog-input"
+          placeholder="请输入密码"
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          required
+        >
+        <p class="blog-field-error" data-error-for="password" hidden></p>
       </div>
-      <input type="submit" class="ui button fluid" value="登录">
+
+      <div class="blog-form-actions blog-form-actions--stack">
+        <button type="submit" class="blog-btn blog-btn--primary blog-btn--block" data-loading-text="登录中…">登录</button>
+      </div>
     </form>
-  </div>
+
+    <p class="blog-auth-switch">
+      还没有账号？<a class="blog-link" href="/signup">立即注册</a>
+    </p>
+  </section>
 </div>
 
 <%- include('footer') %>

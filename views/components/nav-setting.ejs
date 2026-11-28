@@ -1,18 +1,39 @@
-<div class="nav-setting">
-  <div class="ui buttons">
-    <div class="ui floating dropdown button">
-      <i class="icon bars"></i>
-      <div class="menu">
-        <% if (user) { %>
-          <a class="item" href="/posts?author=<%= user._id %>">个人主页</a>
-          <div class="divider"></div>
-          <a class="item" href="/posts/create">发表文章</a>
-          <a class="item" href="/signout">登出</a>
-        <% } else { %>
-          <a class="item" href="/signin">登录</a>
-          <a class="item" href="/signup">注册</a>
-        <% } %>
+<nav class="blog-nav" aria-label="主导航">
+  <% if (user) { %>
+    <a class="blog-btn blog-btn--primary blog-btn--sm" href="/posts/create">
+      <svg class="blog-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M11.5 2.5a1.414 1.414 0 0 1 2 2L5.25 12.75 2.5 13.5l.75-2.75L11.5 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>写文章</span>
+    </a>
+    <div class="blog-dropdown" data-dropdown>
+      <button
+        type="button"
+        class="blog-user-trigger"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        data-dropdown-trigger
+      >
+        <img
+          class="blog-avatar blog-avatar--sm"
+          src="<%= user.avatar ? '/img/' + user.avatar : '/assets/default-avatar.svg' %>"
+          alt="<%= user.name %> 的头像"
+          data-avatar-fallback
+        >
+        <span class="blog-user-name"><%= user.name %></span>
+        <svg class="blog-icon blog-icon--chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4.5 6.5 8 10l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="blog-dropdown-menu" role="menu" data-dropdown-menu hidden>
+        <a class="blog-dropdown-item" role="menuitem" href="/posts?author=<%= user._id %>">个人主页</a>
+        <a class="blog-dropdown-item" role="menuitem" href="/posts/create">发表文章</a>
+        <div class="blog-dropdown-divider" role="separator"></div>
+        <a class="blog-dropdown-item is-danger" role="menuitem" href="/signout">退出登录</a>
       </div>
     </div>
-  </div>
-</div>
+  <% } else { %>
+    <a class="blog-btn blog-btn--ghost blog-btn--sm" href="/signin">登录</a>
+    <a class="blog-btn blog-btn--primary blog-btn--sm" href="/signup">注册</a>
+  <% } %>
+</nav>

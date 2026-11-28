@@ -1,6 +1,11 @@
-<%- include('header') %>
+<%- include('header', { pageTitle: post.title }) %>
 
-<%- include('components/post-content') %>
-<%- include('components/comments') %>
+<div class="blog-container blog-detail-stack">
+  <div class="blog-breadcrumb">
+    <a class="blog-link" href="/posts">&larr; 返回文章列表</a>
+  </div>
+  <%- include('components/post-content', { post: post, isList: false }) %>
+  <%- include('components/comments') %>
+</div>
 
 <%- include('footer') %>
